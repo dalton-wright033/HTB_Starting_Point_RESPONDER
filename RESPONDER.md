@@ -32,11 +32,11 @@ The objective of this lab is to explore vulnerabilites with the redis service
 
 - After several failed attempts to reach the target port, I decided to increase my range in sections. Doing this lowered the time it took to find the target port. Otherwise, trying to scan all ports from 1-7000 would have taken more than an hour, though in a true production environment, may be the case. 
 - On Hack the Box's website I had a clue that the port would be a higher number, so I knew I had to look further than the standard 1000 ports on a regular Nmap scan.
-- I decided to use the "--stats-every 30s" switch incase the scan took longer than expected and I could refine my search more, as I did with my earlier failed scans.
+- I decided to use the "--stats-every 30s" switch in case the scan took longer than expected and I could refine my search more, as I did with my earlier failed scans.
 
 Command Used:
 
-nmap 10.129.1.209 -p6000-6999 --stats-every 30s
+nmap -p6000-6999 10.129.1.209 --stats-every 30s
 
 ![RESPONDER_Nmap](Screenshots/RESPONDER_Nmap.png)
 
@@ -44,7 +44,7 @@ nmap 10.129.1.209 -p6000-6999 --stats-every 30s
 
 ### Initial Access
 
-- Initial access achieved by connecting to the redis server on the target host
+- Initial access acheived by connecting to the redis server on the target host
 
 ![RESPONDER_Initial_Access](Screenshots/RESPONDER_Initial_Access.png)
 
